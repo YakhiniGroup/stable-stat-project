@@ -1,0 +1,8 @@
+# Additional dependencies for the illustrative notebooks.
+-r requirements-paper.txt
+scikit-learn
+seaborn
+jupyter
+tabulate
+prettytable
+tqdm

@@ -1,0 +1,31 @@
+{
+  "source_revision": "3d972770fdcf5bf294d5f93f2e5e3b3663508762",
+  "project_authors": [
+    "Saar Buchnik",
+    "Zohar Yakhini",
+    "Ben Galili"
+  ],
+  "library_version": "0.3",
+  "numerical_library_unchanged": true,
+  "copied_source_files": {
+    "examples/build_robustness_supplement.py": "f5e205580b64abaca2f36dda08883dd02d747eae03c270a3cae7cdcb2b26a93a",
+    "examples/plot_paper.py": "38e07662a57a8cbfd25cb768b51271e68bb5bf4a1217609b3909ec100aeb0ef8",
+    "examples/reproduce_paper.py": "baa6568e393a2cb0872bde07890bd564936af78a0dcf8e85f969cad66987706f",
+    "examples/reproduce_robustness.py": "6df24ac737772b48b73637509d7a53039d1fa76014995181f9838ead1678b8e8",
+    "examples/summarize_robustness.py": "75204cb1731ff9b646d6b4ad06865468810985103cd9e157cb6d4576b2edabe2",
+    "stable_statistics_lib/setup.py": "661c09ae5a6ed1ec37bc94bcbecfd97305d37552816b59d4b4bd49687894b78a",
+    "stable_statistics_lib/stable_statistics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stable_statistics_lib/stable_statistics/analysis_helper_functions.py": "942772029098088608186321dee1d56e13e8c74a47e9f0941079f940c2cba4b7",
+    "stable_statistics_lib/stable_statistics/labels_modifier.py": "71a387d215ee02928c664c75485a701574a859fbb64300e720b3331e4c2b544d",
+    "stable_statistics_lib/stable_statistics/stable_stats.py": "b23597856a3a5b705ef333b1c5693bd40d7f433538e3ebba42eecefb915a3382",
+    "stable_statistics_lib/stable_statistics/stat_test_wrappers.py": "cb0ca2f99523947afa4b6ab3dd1caa080c223c53ecfd0af5ef7c72c94c1549b3",
+    "stable_statistics_lib/stable_statistics/sweep.py": "7f104d468386c8fda67bddc67d1729fcca540a24117066c041c9c585034469a3",
+    "tests/test_corrections.py": "1a3bd094856adabd43115f4bf8003f20ae3830a6bbf27f5b1715efee2bfd514b"
+  },
+  "reference_artifacts_origin": "Verified primary and supplementary reproduction runs accompanying the manuscript.",
+  "source_adaptations": [
+    "Documentation updated for a code-only release; numerical algorithms unchanged.",
+    "Added a synthetic quick-start that requires no study data."
+  ],
+  "public_release_scope": "Code only; no study datasets or saved numerical outputs."
+}
