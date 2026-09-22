@@ -31,7 +31,7 @@ for cohort in ['MAINZ', 'Micma']:
                 ax.axvline(value, color=color, linewidth=1.6, label=f'{label} = {value:.4f}')
             ax.set(xlabel='$p$-value', ylabel='Simulations', xlim=(0, max(p.max()*1.03, rec['spv_05']*1.15)))
             ax.legend(loc='upper right', frameon=False)
-            ax.set_title(f'SPVC(0.05) = {rec["spvc"]["0.05"]:.3f}     K = 1000', loc='left')
+            ax.set_title(f'SPVC(0.05) = {rec["spvc"]["0.05"]:.4f}     K = {len(p):,}', loc='left')
             suffix = 'equiprobable_swap' if model == 'uniform' else 'conf'
             fig.savefig(args.output/f'{cohort.lower()}_{test}_{suffix}_hist.png')
             plt.close(fig)

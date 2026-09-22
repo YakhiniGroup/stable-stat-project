@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 import pandas as pd
 
@@ -6,7 +7,11 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description='Generate supplementary LaTeX tables from reproduction output.')
 parser.add_argument('--results', type=Path, default=root/'output/robustness')
 parser.add_argument('--output', type=Path)
+parser.add_argument('--primary-results', type=Path, default=root/'output/primary')
 args = parser.parse_args()
+primary = json.loads((args.primary_results/'summary.json').read_text())
+if primary['K'] != 50000 or primary['sweep_validation']['sweep_pvalues'] != 5150000:
+    raise ValueError('Run promote_primary.py before generating the revised supplement')
 out = args.results
 p = pd.read_csv(out/'pooled.csv')
 full = p[p.K_per_seed.eq(10000)]
@@ -46,15 +51,17 @@ s = r'''% Generated directly from the verified robustness-review CSV results.
 
 \subsection{Simulation design}
 
-We evaluated the 26 primary analysis/model combinations using seeds 42, 123, 2024, 2025, and 2026, with $K=1000$, $5000$, and $10000$ perturbations per seed. These comprise six MAINZ, four MICMA, and sixteen Wine analyses; the MAINZ equiprobable-rate sweep was not repeated. Data, labels, statistical tests, and the eight selected Wine features were held fixed. We used Python 3.11.4, NumPy 1.26.4, SciPy 1.13.1, and pandas 2.2.3, with the test conventions described in the main manuscript's Implementation and reproducibility subsection. We set $\tau=0.05$ for SPVC and $\delta=0.05$ for SPV.
+We evaluated the 26 primary analysis/model combinations using seeds 42, 123, 2024, 2025, and 2026, with $K=1000$, $5000$, and $10000$ perturbations per seed. These comprise six MAINZ, four MICMA, and sixteen Wine analyses. The primary results pool the five runs of 10000 simulations, giving $K=50000$ per analysis. The MAINZ equiprobable-rate sweep was also repeated with 50000 perturbations at each of its 103 rates, as described below. Data, labels, statistical tests, and the eight selected Wine features were held fixed. We used Python 3.11.4, NumPy 1.26.4, SciPy 1.13.1, and pandas 2.2.3, with the test conventions described in the main manuscript's Implementation and reproducibility subsection. We set $\tau=0.05$ for SPVC and $\delta=0.05$ for SPV.
 
-For each seed, NumPy's legacy MT19937 generator produced successive $N\times1000$ blocks in sample-major order, retaining the primary experiments' ordering of ensembles within each block. The first block at seed 42 reproduced the saved primary results. The larger $K$ values use nested prefixes of the same run, so comparisons across $K$ are not independent. Centroid WRS and $t$-test share label ensembles; survival uses a separately drawn ensemble with probabilities aligned to the time-sorted samples. Each Wine ensemble is shared across features. For parameter sensitivity, the same uniform draws are reused across centroid thresholds and across Gaussian widths. Each setting has five runs of 10000 simulations, pooled to 50000 for the supplementary point estimates and intervals.
+For each seed, NumPy's legacy MT19937 generator produced successive $N\times1000$ blocks in sample-major order, retaining the initial experiments' ordering of ensembles within each block. The first block at seed 42 reproduced the saved initial $K=1000$ results. The larger $K$ values use nested prefixes of the same run, so comparisons across $K$ are not independent. Centroid WRS and $t$-test share label ensembles; survival uses a separately drawn ensemble with probabilities aligned to the time-sorted samples. Each Wine ensemble is shared across features. For parameter sensitivity, the same uniform draws are reused across centroid thresholds and across Gaussian widths. Each setting has five runs of 10000 simulations, pooled to 50000 for the primary results and supplementary parameter-sensitivity point estimates and intervals.
 
-All 26000 primary simulated $p$-values were reproduced within $4.9\times10^{-15}$ absolute error, with identical significance decisions; 624 direct SciPy checks verified the vectorized test calculations within $1.5\times10^{-15}$. The supplementary study evaluated 52 analysis/parameter settings, producing 2.6 million $p$-values. The original $K=1000$ tables remain the primary experiment; pooled estimates below are additional summaries.
+All 26000 initial simulated $p$-values were reproduced within $4.9\times10^{-15}$ absolute error, with identical significance decisions; 624 direct SciPy checks verified the vectorized test calculations within $1.5\times10^{-15}$. Across 52 analysis/parameter settings, the study produced 2.6 million $p$-values. The pooled estimates for the 26 primary combinations are those reported in the main manuscript.
+
+For the MAINZ WRS sweep, a separate legacy MT19937 generator is initialized with each of the same five seeds. Three $N\times1000$ uniform arrays are discarded to retain the initial sweep sequence. Each of ten subsequent blocks draws a separate $N\times1000$ array for each rate, in ascending order from 0 to 0.102 in steps of 0.001. The ten blocks provide 10000 simulations per rate and seed, pooled to 50000 per rate. The first block at seed 42 exactly reproduced all 103000 saved initial sweep $p$-values. An additional 180 direct SciPy checks agreed exactly with the vectorized WRS calculations. The sweep produced 5.15 million $p$-values. At each rate, SPV and SPVC are calculated from the same pooled ensemble; the sweep and the primary 3\% WRS analysis use separate simulation ensembles.
 
 \subsection{Monte Carlo variability}
 
-All 390 seed-by-$K$ summaries of the 26 primary combinations remained on the same side of $\mathrm{SPVC}(0.05)=0.95$ as the original result. The largest across-seed range was 0.0530, 0.0282, and 0.0166 at $K=1000$, 5000, and 10000, respectively. The largest absolute difference between an original point estimate and its pooled estimate was 0.01698 (Wine volatile acidity, equiprobable model). These finite-run checks quantify numerical variability; they do not establish exact convergence or model validity.
+All 390 seed-by-$K$ summaries of the 26 primary combinations remained on the same side of $\mathrm{SPVC}(0.05)=0.95$ as the initial $K=1000$, seed-42 reference result. The largest across-seed range was 0.0530, 0.0282, and 0.0166 at $K=1000$, 5000, and 10000, respectively. The largest absolute difference between an initial reference point estimate and its pooled estimate was 0.01698 (Wine volatile acidity, equiprobable model). These finite-run checks quantify numerical variability; they do not establish exact convergence or model validity.
 
 '''
 rows=[]
@@ -63,7 +70,7 @@ for r in base.itertuples():
     ranges=[f'{d.loc[k,"spvc_seed_min"]:.4f}--{d.loc[k,"spvc_seed_max"]:.4f}' for k in [1000,5000,10000]]
     rows.append(' & '.join([label(r),*ranges,ci(r)]))
 s += table(r'Analysis & $K=1000$ & $K=5000$ & $K=10000$ & Pooled SPVC [95\% MC interval]',rows,
-    r'SPVC convergence for all primary combinations. The three $K$ columns give the observed minimum--maximum across five seeds, not confidence intervals. U: equiprobable; C: centroid ($\theta=0.7$); G: Gaussian ($\sigma=0.5$). Pooled estimates use 50000 simulations; brackets give pointwise 95\% Wilson Monte Carlo intervals conditional on the data and specified model, not simultaneous intervals across rows. These intervals do not include uncertainty about the model or sampling across new datasets.',
+    r'SPVC convergence for all primary combinations. The three $K$ columns give the observed minimum--maximum across five seeds, not confidence intervals. U: equiprobable; C: centroid ($\theta=0.7$); G: Gaussian ($\sigma=0.5$). Pooled estimates are the primary results and use 50000 simulations; brackets give pointwise 95\% Wilson Monte Carlo intervals conditional on the data and specified model, not simultaneous intervals across rows. These intervals do not include uncertainty about the model or sampling across new datasets.',
     'tab:supp_spvc','lcccc')
 
 s += r'''

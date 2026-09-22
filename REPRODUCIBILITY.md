@@ -21,16 +21,31 @@ After supplying the inputs, run from the repository root:
 
 ```sh
 python examples/reproduce_paper.py --output output/paper
-python examples/plot_paper.py output/paper --output output/paper/images
 python examples/reproduce_robustness.py
 python examples/summarize_robustness.py
+python examples/promote_primary.py
+python examples/plot_paper.py output/primary --output output/primary/images
 python examples/build_robustness_supplement.py
 ```
 
-The primary run uses K=1000, seed 42, and NumPy MT19937. The supplementary run
-uses seeds 42, 123, 2024, 2025, and 2026 with nested K=1000, 5000, and 10000,
-centroid thresholds 0.6/0.7/0.8, and Wine Gaussian widths 0.25/0.5/1.0. It assesses
-Monte Carlo variability and sensitivity to illustrative model parameters.
+The current primary results pool five runs of 10000 perturbations using seeds
+42, 123, 2024, 2025, and 2026 (K=50000 per analysis). `reproduce_paper.py`
+retains the initial K=1000, seed-42 reference run for regression verification.
+`reproduce_robustness.py` produces the five runs, including nested prefixes
+of K=1000 and 5000, centroid thresholds 0.6/0.7/0.8, and Wine Gaussian
+widths 0.25/0.5/1.0. `promote_primary.py` pools the 26 primary combinations
+and reruns the 103-rate MAINZ WRS sweep with K=50000 per rate. It verifies
+input checksums, the 103000 initial sweep p-values, and direct SciPy checks.
+The resulting `output/primary/summary.json`, p-value arrays, and figures
+correspond to the updated primary analysis.
+
+The simulations use NumPy's legacy MT19937 generator in N-by-1000 blocks.
+The sweep uses a separate generator for each seed, discards three initial
+blocks, then draws for all rates within each of ten blocks. Its first block
+at seed 42 reproduces the initial sweep exactly. All-success SPVC estimates
+mean 50000/50000 simulated outcomes, with a 95% Wilson interval approximately
+[0.99992, 1]; they do not establish certainty under the perturbation model.
+
 SPVC includes equality at the significance threshold. SPV uses the inverse
 empirical CDF without interpolation. Model selection remains the user's choice.
 

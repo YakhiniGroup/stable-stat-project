@@ -27,5 +27,17 @@
     "Documentation updated for a code-only release; numerical algorithms unchanged.",
     "Added a synthetic quick-start that requires no study data."
   ],
-  "public_release_scope": "Code only; no study datasets or saved numerical outputs."
+  "public_release_scope": "Code only; no study datasets or saved numerical outputs.",
+  "subsequent_updates": [
+    {
+      "date": "2026-09-22",
+      "description": "Promote five 10000-simulation runs to primary results and repeat the MAINZ sweep at 50000 per rate.",
+      "script_sha256": {
+        "examples/promote_primary.py": "c7fb84f9ad72b23bcf26f793c6c3d00ad56748fa70c38827c1d09b12040c4e51",
+        "examples/plot_paper.py": "7693deb495fa1cf59f43b91f92d949b7d43b66538ea0ceb198758ea83ec797e9",
+        "examples/build_robustness_supplement.py": "427a21c87c55d7dce53189d354b143f67e0ca847ef2c0a386b0c96b747fe1520"
+      },
+      "numerical_library_unchanged": true
+    }
+  ]
 }
