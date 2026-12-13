@@ -33,6 +33,10 @@ log-rank with censoring. Custom tests are accepted through `StatTestWrapper`.
 The centroid and Wine constructions in the analysis scripts are illustrative
 input models; users select their own probability models.
 
+The [SPVC validation guide](validation/README.md) covers the controlled
+simulation and the CIFAR-10H reannotation study. These scripts use a separate
+Python 3.12 environment and include a data download step for CIFAR-10H.
+
 See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for analysis scripts and required
 external inputs. This initial code-only release does not contain study datasets,
 reference arrays, manuscript files, or private development history.
