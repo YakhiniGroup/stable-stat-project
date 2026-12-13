@@ -1,0 +1,74 @@
+{
+  "title": "Known-truth and matched-allocation validation of conditional SPVC",
+  "master_seed": 2026110102,
+  "alpha": 0.05,
+  "uniform_further_flip_probability": 0.03,
+  "descriptive_stability_cutoff": 0.95,
+  "known_truth": {
+    "sample_sizes": [
+      500,
+      2000
+    ],
+    "clean_class_fractions": [
+      0.5,
+      0.1,
+      0.03
+    ],
+    "signal_noncentralities": [
+      0.0,
+      2.5,
+      4.0
+    ],
+    "replicates_per_cell": 200,
+    "inner_draws": 2000,
+    "outcome_model": "X=(2Z-1)*Delta/2+Normal(0,1), Delta=lambda/sqrt(N*pi*(1-pi)); fixed clean class counts",
+    "mechanisms": [
+      "clean",
+      "uniform_error",
+      "differential_error"
+    ],
+    "differential_errors": "w=.1+.9*expit(-2*(2Z-1)*X); e=.05*w/mean(w within true class); conditional independent Bernoulli errors",
+    "expected_original_error_rate_per_true_class": {
+      "clean": 0,
+      "uniform_error": 0.05,
+      "differential_error": 0.05
+    },
+    "common_random_numbers": "Three mechanisms share clean data. Uniform and differential errors use the same uniforms. Perturbation streams are independent by mechanism.",
+    "spvc_evaluated_when": "At least one observed-label test has p<=.05; summaries for each test condition on that test being initially significant."
+  },
+  "allocation_stress_test": {
+    "n": 500,
+    "positive_count": 250,
+    "lambda": 2.5,
+    "accepted_datasets": 150,
+    "acceptance_band_original_wrs_p": [
+      0.01,
+      0.02
+    ],
+    "inner_draws": 5000,
+    "high_probability": 0.15,
+    "high_probability_count_per_class": 50,
+    "remaining_probabilities": 0,
+    "allocations": [
+      "adverse",
+      "random",
+      "favorable"
+    ],
+    "influence": "h=sign(sum(Y*a))*(2Y-1)*a, a=pooled rank-(N+1)/2; adverse selects largest h within each class, favorable smallest, random uniformly selects 50/class",
+    "coupling": "The same Bernoulli draws for 50 risk slots per class are used across allocations, matching realized directional counts in every coupled perturbation.",
+    "selection": "First requested number of datasets meeting original-p band; no selection by resulting SPVC."
+  },
+  "tests": {
+    "wrs": "two-sided, average-rank tie correction, normal approximation, no continuity correction",
+    "t": "two-sided pooled equal-variance Student t, df=N-2"
+  },
+  "invalid_configurations": "Count and abort if encountered; never silently discard or score as nonsignificant.",
+  "rounding": "Machine precision in reusable CSV files; manuscript percentages should normally use one decimal.",
+  "uncertainty": "Wilson intervals for proportions over independent datasets; inner Monte Carlo uncertainty is distinct. Stability cutoff is descriptive and has finite-K uncertainty.",
+  "software": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "interpretation": "Synthetic conditional-sensitivity validation; not calibration of COM/Wine error probabilities, truth probability, or independent reannotation prediction."
+}
