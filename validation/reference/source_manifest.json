@@ -1,0 +1,33 @@
+{
+  "cifar10h_commit": "389f22d9d300ec71a4c44735d46f550c94b957ab",
+  "files": [
+    {
+      "filename": "cifar10h-raw.zip",
+      "url": "https://raw.githubusercontent.com/jcpeterson/cifar-10h/389f22d9d300ec71a4c44735d46f550c94b957ab/data/cifar10h-raw.zip",
+      "bytes": 11272560,
+      "sha256": "4b0283f9b2ae72a616eeb4a2a38474cc2a238eb041bfb8df5ead3a8a47f35aa3",
+      "md5": "b89dc9fbead89abf4636a184040f2a55"
+    },
+    {
+      "filename": "CIFAR10H_LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/jcpeterson/cifar-10h/389f22d9d300ec71a4c44735d46f550c94b957ab/LICENSE.txt",
+      "bytes": 1115,
+      "sha256": "45844a64b97431323471d11fe43625dabc6ced0199308b9aa85327b4d09a3d5d",
+      "md5": "632fb3d78b003f3ead381fde9b1ecb96"
+    },
+    {
+      "filename": "CIFAR10H_README.txt",
+      "url": "https://raw.githubusercontent.com/jcpeterson/cifar-10h/389f22d9d300ec71a4c44735d46f550c94b957ab/README.md",
+      "bytes": 4301,
+      "sha256": "eafc263f8bfcf77fbee27efe161eacc3208ef7e03ff48727519fcf5ead9e6971",
+      "md5": "6955f09a12232c47bb13ec481da4c78c"
+    },
+    {
+      "filename": "cifar10-test.parquet",
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar10/resolve/main/plain_text/test-00000-of-00001.parquet",
+      "bytes": 23940850,
+      "sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de",
+      "md5": "a52165db3ae649545cf55cf1791cd12d"
+    }
+  ]
+}

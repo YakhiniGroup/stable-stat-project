@@ -1,0 +1,493 @@
+{
+  "status": "ADDITIONAL EXPLORATORY DIAGNOSTIC",
+  "chosen_after_primary_readout": true,
+  "not_prespecified_or_confirmatory": true,
+  "expanded_feature_sets_fixed_before_any_diagnostic_model_fit_or_outer_score": true,
+  "purpose": "Assess predictive information beyond flexible original-evidence and perturbation-count comparators",
+  "created_utc": "2026-11-01T18:00:14.365593+00:00",
+  "seed": 2026110105,
+  "source": "Completed split-0 WRS outputs",
+  "input_predictions_sha256": "b4333bf614e43ae9808363c5fce692d6e6548d8ba9f9620b400030105a072288",
+  "main_protocol_sha256": "a65cc85e4ed957072fe9eb41ecd27153af8a71bbbddc75f5311dd7e542e76775",
+  "training_rows": 3771,
+  "training_sample_sizes": [
+    100,
+    250,
+    500
+  ],
+  "training_population": "All original p-values within each outer training partition",
+  "evaluation_population": "N=250 and original WRS p<=0.05",
+  "evaluation_rows": 403,
+  "feature_sets": {
+    "M0": [
+      "negative_log10_p",
+      "log_n",
+      "logit_class_fraction"
+    ],
+    "M1": [
+      "negative_log10_p",
+      "log_n",
+      "logit_class_fraction",
+      "mean_q_0",
+      "mean_q_1",
+      "class_normalized_flip_variance_0",
+      "class_normalized_flip_variance_1"
+    ],
+    "M2": [
+      "negative_log10_p",
+      "log_n",
+      "logit_class_fraction",
+      "mean_q_0",
+      "mean_q_1",
+      "class_normalized_flip_variance_0",
+      "class_normalized_flip_variance_1",
+      "full"
+    ],
+    "M3": [
+      "negative_log10_p",
+      "log_n",
+      "logit_class_fraction",
+      "mean_q_0",
+      "mean_q_1",
+      "class_normalized_flip_variance_0",
+      "class_normalized_flip_variance_1",
+      "shuffle"
+    ],
+    "M4": [
+      "negative_log10_p",
+      "log_n",
+      "logit_class_fraction",
+      "mean_q_0",
+      "mean_q_1",
+      "class_normalized_flip_variance_0",
+      "class_normalized_flip_variance_1",
+      "shuffle",
+      "full"
+    ]
+  },
+  "model_descriptions": {
+    "M0": "Original p-value, sample size, and observed class balance",
+    "M1": "M0 plus class-specific mean flip probabilities and normalized flip-count variances",
+    "M2": "M1 plus full SPVC",
+    "M3": "M1 plus the count-law-matched shuffled-allocation forecast",
+    "M4": "M3 plus full SPVC",
+    "isotonic_p": "Separate p-only monotone benchmark, trained at N=250",
+    "direct_full": "Uncalibrated full-SPVC forecast from the primary study",
+    "direct_shuffle": "Uncalibrated shuffled-allocation forecast from the primary study"
+  },
+  "transforms": {
+    "negative_log10_p": "-log10(clip(p_original,1e-12,1))",
+    "log_n": "natural logarithm of N",
+    "logit_class_fraction": "logit(clip(n1/N,1e-6,1-1e-6))",
+    "class_normalized_flip_variance_g": "mean(q_i*(1-q_i) within observed class g)"
+  },
+  "estimator": {
+    "class": "HistGradientBoostingRegressor",
+    "loss": "squared_error",
+    "max_leaf_nodes_grid": [
+      3,
+      7,
+      15
+    ],
+    "max_iter": 150,
+    "learning_rate": 0.05,
+    "min_samples_leaf": 30,
+    "l2_regularization": 1,
+    "early_stopping": false,
+    "predictions_clipped_to": [
+      0,
+      1
+    ]
+  },
+  "selection": "Three inner block-group folds; pooled held-out Brier on N250 originally significant analyses; ties choose fewer leaves",
+  "outer_validation": "Four folds grouped by disjoint 500-item master blocks; no image overlap across training and testing",
+  "isotonic": "Separate increasing p-only benchmark, fit to -log10(p) using all N250 rows in outer training blocks, predictions clipped at boundaries",
+  "folds": [
+    {
+      "outer_fold": 0,
+      "train_blocks": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "test_blocks": [
+        2,
+        7,
+        8,
+        1
+      ],
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "train_blocks": [
+            0,
+            4,
+            5,
+            9,
+            10,
+            11,
+            12,
+            14
+          ],
+          "validation_blocks": [
+            3,
+            13,
+            6,
+            15
+          ]
+        },
+        {
+          "inner_fold": 1,
+          "train_blocks": [
+            0,
+            3,
+            5,
+            6,
+            9,
+            10,
+            13,
+            15
+          ],
+          "validation_blocks": [
+            12,
+            4,
+            14,
+            11
+          ]
+        },
+        {
+          "inner_fold": 2,
+          "train_blocks": [
+            3,
+            4,
+            6,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "validation_blocks": [
+            0,
+            5,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "outer_fold": 1,
+      "train_blocks": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14,
+        15
+      ],
+      "test_blocks": [
+        12,
+        10,
+        11,
+        4
+      ],
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "train_blocks": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            15
+          ],
+          "validation_blocks": [
+            0,
+            14,
+            2,
+            13
+          ]
+        },
+        {
+          "inner_fold": 1,
+          "train_blocks": [
+            0,
+            2,
+            3,
+            6,
+            7,
+            9,
+            13,
+            14
+          ],
+          "validation_blocks": [
+            1,
+            15,
+            8,
+            5
+          ]
+        },
+        {
+          "inner_fold": 2,
+          "train_blocks": [
+            0,
+            1,
+            2,
+            5,
+            8,
+            13,
+            14,
+            15
+          ],
+          "validation_blocks": [
+            7,
+            9,
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "outer_fold": 2,
+      "train_blocks": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        15
+      ],
+      "test_blocks": [
+        13,
+        9,
+        3,
+        14
+      ],
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "train_blocks": [
+            0,
+            2,
+            5,
+            6,
+            10,
+            11,
+            12,
+            15
+          ],
+          "validation_blocks": [
+            4,
+            8,
+            7,
+            1
+          ]
+        },
+        {
+          "inner_fold": 1,
+          "train_blocks": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10
+          ],
+          "validation_blocks": [
+            15,
+            6,
+            11,
+            12
+          ]
+        },
+        {
+          "inner_fold": 2,
+          "train_blocks": [
+            1,
+            4,
+            6,
+            7,
+            8,
+            11,
+            12,
+            15
+          ],
+          "validation_blocks": [
+            0,
+            10,
+            5,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "outer_fold": 3,
+      "train_blocks": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "test_blocks": [
+        0,
+        15,
+        6,
+        5
+      ],
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "train_blocks": [
+            1,
+            3,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13
+          ],
+          "validation_blocks": [
+            9,
+            14,
+            2,
+            4
+          ]
+        },
+        {
+          "inner_fold": 1,
+          "train_blocks": [
+            1,
+            2,
+            4,
+            7,
+            9,
+            10,
+            11,
+            14
+          ],
+          "validation_blocks": [
+            8,
+            12,
+            13,
+            3
+          ]
+        },
+        {
+          "inner_fold": 2,
+          "train_blocks": [
+            2,
+            3,
+            4,
+            8,
+            9,
+            12,
+            13,
+            14
+          ],
+          "validation_blocks": [
+            7,
+            11,
+            10,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "score": "Expected Brier r^2-2*r*target+target; direct full/shuffle scores subtract r*(1-r)/(K-1), matching the primary Monte Carlo correction; fitted models get no such correction",
+  "mae": "Descriptive absolute difference from the empirical held-out retention estimate; includes finite Monte Carlo error",
+  "bootstrap": {
+    "replicates": 5000,
+    "primary_cluster": "500-item block",
+    "secondary_cluster": "N250 cohort",
+    "paired": true,
+    "models_refitted_within_bootstrap": false,
+    "scope": "Conditional/exploratory fixed-OOF-loss bootstrap; approximate because outer fitted models share training data; does not include a full refit or worker-panel bootstrap"
+  },
+  "comparisons": [
+    {
+      "baseline": "M0",
+      "candidate": "direct_full"
+    },
+    {
+      "baseline": "M1",
+      "candidate": "direct_full"
+    },
+    {
+      "baseline": "M3",
+      "candidate": "direct_full"
+    },
+    {
+      "baseline": "isotonic_p",
+      "candidate": "direct_full"
+    },
+    {
+      "baseline": "M0",
+      "candidate": "M1"
+    },
+    {
+      "baseline": "M1",
+      "candidate": "M2"
+    },
+    {
+      "baseline": "M1",
+      "candidate": "M3"
+    },
+    {
+      "baseline": "M3",
+      "candidate": "M4"
+    },
+    {
+      "baseline": "M0",
+      "candidate": "M4"
+    },
+    {
+      "baseline": "direct_full",
+      "candidate": "M4"
+    },
+    {
+      "baseline": "direct_shuffle",
+      "candidate": "M3"
+    }
+  ],
+  "outer_scores_used_for_tuning_or_selective_reporting": false,
+  "report_all_specified_models": true
+}
