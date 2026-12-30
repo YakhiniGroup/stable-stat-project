@@ -27,6 +27,7 @@ python examples/promote_primary.py
 python examples/plot_paper.py output/primary --output output/primary/images
 python examples/build_robustness_supplement.py
 python examples/reproduce_allocation.py
+python examples/reproduce_lorsi_range.py
 ```
 
 The current primary results pool five runs of 10000 perturbations using seeds
@@ -55,6 +56,14 @@ The reassignment test uses NumPy's PCG64 generator with a fixed seed. Survival
 labels are drawn in order of time, and NumPy's default sort can order tied times
 differently on different processors. MAINZ log-rank SPVC can therefore differ by
 a few thousandths between computers.
+
+`reproduce_lorsi_range.py` gives the LoRSI ranges in the MAINZ section of the
+paper. It reads only `MAINZ_pam50.csv`, tries every change of one, two and three
+labels, and writes the smallest and largest log-rank p-values to
+`output/lorsi/logrank_range.csv`. P-values are two-sided, as in the paper, and
+one-sided, as in Galili et al. (2021). The result does not depend on random
+numbers. SPV for the same test under uniform 3% flips is the `spv` value of
+`MAINZ_uniform_logrank` in `output/robustness/pooled.csv`, at `K_per_seed` 10000.
 
 The simulations use NumPy's legacy MT19937 generator in N-by-1000 blocks.
 The sweep uses a separate generator for each seed, discards three initial
