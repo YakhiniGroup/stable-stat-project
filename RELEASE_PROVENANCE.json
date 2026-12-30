@@ -38,6 +38,14 @@
         "examples/build_robustness_supplement.py": "427a21c87c55d7dce53189d354b143f67e0ca847ef2c0a386b0c96b747fe1520"
       },
       "numerical_library_unchanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "description": "Add the class-average comparison, the Eq. 15 terms, and the within-class reassignment test for the cohort analyses.",
+      "script_sha256": {
+        "examples/reproduce_allocation.py": "1e7ed5f5bfeaae988bcfd675d436d586f36eff2a096b3b3591fcff153113a015"
+      },
+      "numerical_library_unchanged": true
     }
   ]
 }

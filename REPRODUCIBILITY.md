@@ -26,6 +26,7 @@ python examples/summarize_robustness.py
 python examples/promote_primary.py
 python examples/plot_paper.py output/primary --output output/primary/images
 python examples/build_robustness_supplement.py
+python examples/reproduce_allocation.py
 ```
 
 The current primary results pool five runs of 10000 perturbations using seeds
@@ -38,6 +39,22 @@ and reruns the 103-rate MAINZ WRS sweep with K=50000 per rate. It verifies
 input checksums, the 103000 initial sweep p-values, and direct SciPy checks.
 The resulting `output/primary/summary.json`, p-value arrays, and figures
 correspond to the updated primary analysis.
+
+`reproduce_allocation.py` separates the number of centroid-based flips from
+their allocation. It reads only the two cohort tables and writes these files to
+`output/allocation/`:
+
+- `class_average.csv`: the class-average column of Table 2, with intervals.
+- `wrs_contrast.csv`: the terms of main-text Eq. 15.
+- `lympho_means.csv`: mean Lympho of samples that can and cannot be flipped.
+- `reassignment.csv`: SPVC under 10000 random reassignments of the flip
+  probabilities within observed classes.
+
+The class-average runs repeat the seeds and draws of `reproduce_robustness.py`.
+The reassignment test uses NumPy's PCG64 generator with a fixed seed. Survival
+labels are drawn in order of time, and NumPy's default sort can order tied times
+differently on different processors. MAINZ log-rank SPVC can therefore differ by
+a few thousandths between computers.
 
 The simulations use NumPy's legacy MT19937 generator in N-by-1000 blocks.
 The sweep uses a separate generator for each seed, discards three initial
