@@ -46,6 +46,14 @@
         "examples/reproduce_allocation.py": "1e7ed5f5bfeaae988bcfd675d436d586f36eff2a096b3b3591fcff153113a015"
       },
       "numerical_library_unchanged": true
+    },
+    {
+      "date": "2026-12-30",
+      "description": "Add the range of the MAINZ log-rank p-value over every change of up to three labels, for the comparison with LoRSI.",
+      "script_sha256": {
+        "examples/reproduce_lorsi_range.py": "59fda3835357f0d96b6eea7fd48eee44e06e5e01ef2225d9000255146272a416"
+      },
+      "numerical_library_unchanged": true
     }
   ]
 }
