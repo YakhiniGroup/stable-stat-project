@@ -12,4 +12,4 @@ cd ../
 
 :: Reinstall wheel
 pip uninstall -y stable-statistics
-pip install .\stable_statistics_lib\build\stable_statistics-0.3-py3-none-any.whl
+pip install .\stable_statistics_lib\build\stable_statistics-0.4-py3-none-any.whl

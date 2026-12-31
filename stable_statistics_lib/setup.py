@@ -17,12 +17,12 @@ To install the wheel file, from:
     cd <project_root>
 Run following commands:
     pip uninstall stable-statistics
-    pip install .\stable_statistics_lib\build\stable_statistics-0.3-py3-none-any.whl
+    pip install .\stable_statistics_lib\build\stable_statistics-0.4-py3-none-any.whl
 """
 
 setup(
     name="stable_statistics",
-    version="0.3",
+    version="0.4",
     packages=find_packages(),
     install_requires=[
         "numpy>=1.22",
