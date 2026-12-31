@@ -5,6 +5,11 @@ settings in `RELEASE_PROVENANCE.json`. This initial code-only release excludes
 study datasets and reference outputs. The synthetic quick-start and regression
 tests run with the installed package and do not need those files.
 
+Library version 0.4 accepts any coding of the two labels, counts simulated label
+sets with an empty group as not significant, and adds the Wilcoxon run for many
+genes. The paper's analyses use True/False labels and had no empty group, so
+their p-values are the same as with version 0.3.
+
 ## Study inputs
 
 To run the study scripts, place the corresponding processed inputs under

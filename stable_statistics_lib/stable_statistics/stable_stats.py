@@ -1,9 +1,19 @@
+import warnings
 from typing import List, Optional, Tuple
 
 import numpy as np
 
 from stable_statistics.labels_modifier import EquiprobableSwapModifier
 from stable_statistics.stat_test_wrappers import StatTestWrapper, WilcoxonRankSumStatTestWrapper
+
+
+def warn_about_empty_groups(num_undefined: int, num_label_sets: int) -> None:
+    if num_undefined > 0:
+        warnings.warn(
+            f"{num_undefined} of {num_label_sets} modified label sets have only one group, so they have no p-value. "
+            f"They count as not significant (p = 1).",
+            stacklevel=3
+        )
 
 
 class StableStatsResult:
@@ -13,10 +23,12 @@ class StableStatsResult:
     def __init__(
         self,
         all_pvalues: np.ndarray,
-        original_pvalue: float
+        original_pvalue: float,
+        num_undefined: int = 0
     ):
         self._all_pvalues = all_pvalues
         self._K = len(all_pvalues)
+        self._num_undefined = num_undefined
 
         self._original_pvalue = original_pvalue
 
@@ -136,6 +148,11 @@ class StableStatsResult:
         return self._K
 
     @property
+    def num_undefined(self) -> int:
+        """Number of modified label sets with only one group. Their p-value is set to 1."""
+        return self._num_undefined
+
+    @property
     def all_pvalues(self) -> np.ndarray:
         return self._all_pvalues
 
@@ -179,15 +196,23 @@ class StableStats:
 
     def calculate_stable_stats(self) -> StableStatsResult:
         all_pvals = []
+        num_undefined = 0
 
         for labels in self._modified_labels_list:
-            pval = self._stat_test_wrapper.calculate_pval(
-                self._x,
-                labels
-            )
+            label_values = np.asarray(labels)
+            if np.all(label_values == label_values[0]):
+                # The changes emptied one group: there is no test, so the association is not retained
+                num_undefined += 1
+                pval = 1.0
+            else:
+                pval = self._stat_test_wrapper.calculate_pval(
+                    self._x,
+                    labels
+                )
             all_pvals.append(pval)
 
         all_pvals = np.asarray(all_pvals)
+        warn_about_empty_groups(num_undefined, len(all_pvals))
 
         original_pval = None
         if self._original_labels is not None:
@@ -198,7 +223,8 @@ class StableStats:
 
         res = StableStatsResult(
             all_pvalues=all_pvals,
-            original_pvalue=original_pval
+            original_pvalue=original_pval,
+            num_undefined=num_undefined
         )
 
         return res

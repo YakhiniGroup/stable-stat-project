@@ -15,7 +15,7 @@ class LabelsModifierBase(abc.ABC):
         self._expected_number_of_modified_labels_per_set: Optional[float] = None
 
     def modify_labels(self, original_labels: np.ndarray, number_of_sets_to_generate: int = 100) -> List[np.ndarray]:
-        self._original_labels = original_labels.copy()
+        self._original_labels = np.array(original_labels)
         self._num_of_samples = len(self._original_labels)
 
         self._modified_labels_list: List[np.ndarray] = \
@@ -97,9 +97,12 @@ class IidLabelsModifier(LabelsModifierBase):
         # label=False, should_modify=False --> modified_label=False
         modified_labels_set_as_binary = np.logical_xor(labels_set_as_binary, should_modify)
 
-        modified_labels_set = modified_labels_set_as_binary.copy()
-        modified_labels_set[modified_labels_set_as_binary == True] = unique_labels_dict[True]
-        modified_labels_set[modified_labels_set_as_binary == False] = unique_labels_dict[False]
+        # Write the labels in the coding of the original ones (0/1, 1/2, True/False, text, ...)
+        modified_labels_set = np.where(
+            modified_labels_set_as_binary,
+            unique_labels_dict[True],
+            unique_labels_dict[False]
+        )
 
         modified_labels_set_list = list(modified_labels_set.T)
         return modified_labels_set_list
@@ -212,7 +215,7 @@ class ProbabilityPerSampleLabelsModifier(IidLabelsModifier):
         self,
         probability_per_label_arr: np.ndarray
     ):
-        self._probability_per_label_arr = probability_per_label_arr
+        self._probability_per_label_arr = np.asarray(probability_per_label_arr)
 
         super().__init__()
 

@@ -71,6 +71,19 @@
         "validation/spvc_reannotation_validation/revision_20261102/plot_revision.py": "df7b38af2cab233c20fddeb402731c3ffed64f952c100db74cc4d7d34d400109"
       },
       "numerical_library_unchanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "description": "Library version 0.4: accept any coding of the two labels, count label sets with an empty group as not significant instead of stopping, and add the Wilcoxon run for many features. P-values for the True/False labels of the paper's analyses are unchanged.",
+      "library_version": "0.4",
+      "script_sha256": {
+        "stable_statistics_lib/setup.py": "a8d5a7604ab531d9e8c85e438dca2e552d757bb18f8dff22a758859b3b76a81a",
+        "stable_statistics_lib/stable_statistics/all_features.py": "18f01e6df358c6cfc9e14807d243f0dd2155f2847d79dcc0e01a759d84e9a974",
+        "stable_statistics_lib/stable_statistics/labels_modifier.py": "ee6eda61b605762429e5007395049b78a86c693375eea4fabab57c1d30360cd0",
+        "stable_statistics_lib/stable_statistics/stable_stats.py": "5f344b9657947476b85f412e55e48ab59982434a34abd1412fdc999650949873",
+        "tests/test_label_sets.py": "c73ccf88bf8f5af5bf5d0e70ae97e644a06079deac8909841f6af37e6662f946"
+      },
+      "numerical_library_unchanged": false
     }
   ]
 }
