@@ -54,6 +54,15 @@
         "examples/reproduce_lorsi_range.py": "59fda3835357f0d96b6eea7fd48eee44e06e5e01ef2225d9000255146272a416"
       },
       "numerical_library_unchanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "description": "Choose the CIFAR-10H smoothing constant by how well it predicts retention under held-out annotators, and add the retention error by number of annotations per image.",
+      "script_sha256": {
+        "validation/spvc_reannotation_validation/smoothing_by_retention.py": "b48226a4aee71028b32efc82a5278566f5e58bcb5725ab2c4e8aa0973fe47671",
+        "validation/spvc_reannotation_validation/votes_per_image.py": "9d6c5964ae3778721f4813ce194f438126014b88e939da036fd55b23aeb75c0c"
+      },
+      "numerical_library_unchanged": true
     }
   ]
 }
