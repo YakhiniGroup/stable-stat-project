@@ -63,6 +63,14 @@
         "validation/spvc_reannotation_validation/votes_per_image.py": "9d6c5964ae3778721f4813ce194f438126014b88e939da036fd55b23aeb75c0c"
       },
       "numerical_library_unchanged": true
+    },
+    {
+      "date": "2026-12-31",
+      "description": "Show the retention error by number of annotations per image in Figure 1B, in place of the Brier gains.",
+      "script_sha256": {
+        "validation/spvc_reannotation_validation/revision_20261102/plot_revision.py": "df7b38af2cab233c20fddeb402731c3ffed64f952c100db74cc4d7d34d400109"
+      },
+      "numerical_library_unchanged": true
     }
   ]
 }
